@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Approval queue</title>
+  <meta name="description" content="Agents prepare work, a person decides. The queue is sorted by what stops if nobody answers.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2322201d'/><path d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Approvals</h1>
+      <p id="summary" role="status"></p>
+    </div>
+    <button id="shortcuts" class="quiet" type="button" aria-pressed="true"></button>
+  </header>
+
+  <form id="signin" class="glass" hidden>
+    <h2>Sign in</h2>
+    <label>Email <input name="email" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Sign in</button>
+    <p id="signin-error" class="alert" role="alert"></p>
+  </form>
+
+  <main id="app" hidden>
+    <nav id="list" class="glass" aria-label="Queue"></nav>
+    <article id="detail" class="glass" aria-live="off"></article>
+  </main>
+
+  <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
